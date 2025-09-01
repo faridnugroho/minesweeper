@@ -4,19 +4,15 @@ import "minesweeper/internal/board"
 
 type Game struct {
 	Board    *board.Board
-	Revealed int  // jumlah sel non-mine yang sudah terbuka
-	Over     bool // game selesai?
-	Win      bool // menang?
+	Revealed int
+	Over     bool
+	Win      bool
 }
 
 func New(b *board.Board) *Game {
 	return &Game{Board: b}
 }
 
-// Reveal membuka sel (r,c).
-// return:
-// - hitMine: true kalau kena mine (kalah)
-// - already: true kalau sel sudah terbuka sebelumnya
 func (g *Game) Reveal(r, c int) (hitMine bool, already bool) {
 	if !g.Board.InBounds(r, c) {
 		return false, false
@@ -33,10 +29,8 @@ func (g *Game) Reveal(r, c int) (hitMine bool, already bool) {
 		return true, false
 	}
 
-	// Flood fill area kosong (Adjacent == 0), atau buka single cell
 	g.floodReveal(r, c)
 
-	// Cek kemenangan
 	totalNonMine := g.Board.Size*g.Board.Size - g.Board.Mines
 	if g.Revealed == totalNonMine {
 		g.Over = true
@@ -70,7 +64,6 @@ func (g *Game) floodReveal(sr, sc int) {
 			}
 		}
 
-		// Kalau angka 0, extend ke tetangga non-mine
 		if !cell.HasMine && cell.Adjacent == 0 {
 			g.Board.ForNeighbors(cur.r, cur.c, func(nr, nc int) {
 				if visited[nr][nc] {

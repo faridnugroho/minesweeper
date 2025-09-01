@@ -11,7 +11,6 @@ import (
 
 var reader = stdio.NewReader(os.Stdin)
 
-// Minta bilangan bulat dalam rentang [min..max]. Ketik 'q' untuk keluar.
 func AskInt(prompt string, min, max int) (int, error) {
 	for {
 		fmt.Print(prompt)
@@ -36,7 +35,6 @@ func AskInt(prompt string, min, max int) (int, error) {
 	}
 }
 
-// Baca koordinat langkah pemain: "row, col". Ketik 'q' untuk keluar.
 func ReadMove(size int) (int, int, error) {
 	for {
 		fmt.Printf("Pilih sel (row, col) [0..%d] atau 'q' untuk keluar: ", size-1)

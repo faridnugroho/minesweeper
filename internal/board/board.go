@@ -7,21 +7,18 @@ import (
 	"time"
 )
 
-// Cell mewakili satu kotak di papan
 type Cell struct {
-	HasMine  bool // ada mine?
-	Revealed bool // sudah dibuka?
-	Adjacent int  // jumlah mine di 8 tetangga (0..8), -1 kalau mine
+	HasMine  bool
+	Revealed bool
+	Adjacent int
 }
 
-// Board mewakili papan Minesweeper
 type Board struct {
 	Size  int
 	Mines int
 	Grid  [][]Cell
 }
 
-// New membuat papan n x n dengan m mine (acak tanpa duplikasi)
 func New(size, mines int) (*Board, error) {
 	if size <= 1 {
 		return nil, errors.New("size harus > 1")
@@ -47,12 +44,10 @@ func New(size, mines int) (*Board, error) {
 	return b, nil
 }
 
-// InBounds cek koordinat masih di dalam papan
 func (b *Board) InBounds(r, c int) bool {
 	return r >= 0 && r < b.Size && c >= 0 && c < b.Size
 }
 
-// sebar mine acak tanpa duplikasi
 func (b *Board) placeMines() {
 	rand.Seed(time.Now().UnixNano())
 
@@ -71,7 +66,6 @@ func (b *Board) placeMines() {
 	}
 }
 
-// helper iterasi 8 tetangga
 func (b *Board) ForNeighbors(r, c int, fn func(nr, nc int)) {
 	for dr := -1; dr <= 1; dr++ {
 		for dc := -1; dc <= 1; dc++ {
@@ -86,7 +80,6 @@ func (b *Board) ForNeighbors(r, c int, fn func(nr, nc int)) {
 	}
 }
 
-// hitung angka tetangga untuk tiap sel non-mine
 func (b *Board) computeAdjacency() {
 	for r := 0; r < b.Size; r++ {
 		for c := 0; c < b.Size; c++ {
@@ -105,7 +98,6 @@ func (b *Board) computeAdjacency() {
 	}
 }
 
-// String (opsional) untuk debug agar kelihatan posisi mine & angka
 func (b *Board) String() string {
 	s := ""
 	for r := 0; r < b.Size; r++ {

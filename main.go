@@ -14,7 +14,6 @@ func main() {
 	fmt.Println("=== Minesweeper (Console) ===")
 	fmt.Print("Ketik 'q' kapan saja untuk keluar.\n\n")
 
-	// Minta ukuran papan
 	n, err := inputio.AskInt("Ukuran grid (n): ", 2, 50)
 	if err != nil {
 		if err.Error() == "quit" {
@@ -24,7 +23,6 @@ func main() {
 		fail(err)
 	}
 
-	// Minta jumlah mine
 	maxMines := n*n - 1
 	m, err := inputio.AskInt(fmt.Sprintf("Jumlah mine (1..%d): ", maxMines), 1, maxMines)
 	if err != nil {
@@ -35,14 +33,12 @@ func main() {
 		fail(err)
 	}
 
-	// Inisialisasi board & game
 	b, err := board.New(n, m)
 	if err != nil {
 		fail(err)
 	}
 	g := game.New(b)
 
-	// Loop permainan
 	for !g.Over {
 		ui.PrintBoard(b, false)
 
@@ -68,7 +64,6 @@ func main() {
 		}
 	}
 
-	// Menang
 	if g.Win {
 		ui.PrintBoard(b, true)
 		fmt.Println("🎉 Selamat! Kamu membuka semua sel non-mine.")
